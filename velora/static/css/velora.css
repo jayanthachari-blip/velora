@@ -1,0 +1,223 @@
+/* VELORA – Luxury Editorial Design System
+ * Preserves warm cream (#F5F1E9), linen (#EAE3D7), ivory (#FAF7F2),
+ * charcoal-olive ink (#29271F), muted gold accent (#A78B65), and solid wood (#79583D).
+ */
+
+:root {
+  --bg-cream: #F5F1E9;
+  --bg-ivory: #FAF7F2;
+  --bg-linen: #EAE3D7;
+  --bg-sand: #DDD3C3;
+  --ink: #29271F;
+  --ink-soft: #595247;
+  --accent: #A78B65;
+  --gold-pill: #AE9869;
+  --gold-pill-hover: #9C8556;
+  --wood: #79583D;
+  --wood-soft: #9E7E63;
+  --border-soft: rgba(41, 39, 31, 0.11);
+  --shadow-soft: 0 22px 55px -24px rgba(41, 39, 31, 0.18);
+  --shadow-gold: 0 12px 28px -8px rgba(139, 114, 65, 0.48);
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-cream);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+body {
+  overflow-x: hidden;
+  background-color: var(--bg-cream);
+  color: var(--ink);
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+/* Muted gold pill CTA matching Reference 1 */
+.btn-velora-gold {
+  background-color: var(--gold-pill);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-gold);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), background-color 260ms ease, box-shadow 260ms ease;
+}
+
+.btn-velora-gold:hover {
+  background-color: var(--gold-pill-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -10px rgba(121, 88, 61, 0.55);
+}
+
+.btn-velora-outline {
+  border: 1px solid rgba(41, 39, 31, 0.25);
+  color: var(--ink);
+  background: transparent;
+  transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease;
+}
+
+.btn-velora-outline:hover {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: #FAF7F2;
+}
+
+.btn-velora-dark {
+  background-color: var(--ink);
+  color: #FAF7F2;
+  transition: background-color 240ms ease, transform 240ms ease;
+}
+
+.btn-velora-dark:hover {
+  background-color: var(--wood);
+  transform: translateY(-1px);
+}
+
+/* Header scroll transition */
+.velora-header {
+  transition: background-color 320ms ease, border-color 320ms ease, backdrop-filter 320ms ease, padding 280ms ease;
+}
+
+.velora-header.scrolled {
+  background-color: rgba(245, 241, 233, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+/* Subtle architectural scrim strictly on the left wall of the hero to guarantee crisp legibility */
+.hero-left-scrim {
+  background: linear-gradient(
+    90deg,
+    rgba(245, 241, 233, 0.80) 0%,
+    rgba(245, 241, 233, 0.52) 32%,
+    rgba(245, 241, 233, 0.08) 62%,
+    rgba(245, 241, 233, 0) 100%
+  );
+}
+
+/* Scroll indicator subtle bounce */
+@keyframes veloraFloat {
+  0%, 100% { transform: translateY(0); opacity: 0.92; }
+  50% { transform: translateY(6px); opacity: 0.65; }
+}
+
+.scroll-arrow {
+  animation: veloraFloat 2.4s ease-in-out infinite;
+}
+
+/* Smooth fade-up for featured slider transitions */
+@keyframes veloraFadeSlide {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-slide {
+  animation: veloraFadeSlide 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes veloraImageZoom {
+  from { opacity: 0.25; transform: scale(1.03); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.image-reveal {
+  animation: veloraImageZoom 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Category card hover subcategory reveal (desktop) */
+.category-card .category-overlay-panel {
+  transform: translateY(18px);
+  opacity: 0;
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease;
+}
+
+.category-card .category-img {
+  transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 768px) {
+  .category-card:hover .category-overlay-panel,
+  .category-card:focus-within .category-overlay-panel {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .category-card:hover .category-img {
+    transform: scale(1.055);
+  }
+}
+
+/* Minimal luxury input fields */
+.velora-input {
+  width: 100%;
+  background-color: #FFFFFF;
+  border: 1px solid rgba(41, 39, 31, 0.16);
+  border-radius: 10px;
+  padding: 0.72rem 0.95rem;
+  font-size: 0.92rem;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.velora-input::placeholder {
+  color: rgba(89, 82, 71, 0.6);
+}
+
+.velora-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(167, 139, 101, 0.16);
+}
+
+.velora-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 0.38rem;
+}
+
+/* Soft botanical scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: #C9BDAB;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Soft shadow helpers */
+.shadow-editorial {
+  box-shadow: var(--shadow-soft);
+}
+
+/* Toast notification */
+@keyframes veloraToastIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.toast-in {
+  animation: veloraToastIn 260ms ease-out forwards;
+}
+
+/* Backdrop blur helper for modals */
+.velora-modal-backdrop {
+  background-color: rgba(41, 39, 31, 0.38);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}

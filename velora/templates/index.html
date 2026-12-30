@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VELORA — Custom Furniture &amp; Woodcraft</title>
+  <meta name="description" content="VELORA creates handcrafted bespoke furniture and timeless woodcraft tailored to elevate modern living spaces." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS Play CDN configured with Velora Design Tokens -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F5F1E9',
+            ivory: '#FAF7F2',
+            linen: '#EAE3D7',
+            sand: '#DFD6C7',
+            ink: '#29271F',
+            muted: '#665F54',
+            accent: '#A78B65',
+            wood: '#79583D',
+            goldbtn: '#AE9768',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="/static/css/velora.css" />
+</head>
+<body class="bg-cream text-ink font-sans antialiased selection:bg-accent/20 selection:text-ink">
+  <div id="root">
+    <!-- Subtle editorial splash shown only for a moment while React hydrates -->
+    <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F5F1E9;color:#29271F;font-family:'Cormorant Garamond',Georgia,serif;letter-spacing:0.28em;font-size:1.5rem;">
+      VELORA
+    </div>
+  </div>
+
+  <!-- React 18 UMD (production builds) + Babel Standalone for zero-build modular JSX -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- Velora Client Modules -->
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/icons.js"></script>
+  <script type="text/babel" src="/static/js/customer.js"></script>
+  <script type="text/babel" src="/static/js/seller.js"></script>
+  <script type="text/babel" src="/static/js/app.js"></script>
+</body>
+</html>
